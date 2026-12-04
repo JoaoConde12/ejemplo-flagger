@@ -1,0 +1,10 @@
+$ kubectl -n flagger-demo get deploy,svc,ingress
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/flagger-loadtester   1/1     1            1           2s
+deployment.apps/simulador            2/2     2            2           2s
+
+NAME                         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+service/flagger-loadtester   ClusterIP   10.97.33.200   <none>        80/TCP    2s
+
+NAME                                  CLASS   HOSTS             ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/simulador   nginx   simulador.local             80      2s

@@ -1,0 +1,8 @@
+$ kubectl -n flagger-demo describe canary simulador | sed -n '/Events:/,$p' | grep flagger | awk '{t=$1; sub(/.*flagger +/,""); print t": "$0}' | tail -7
+Normal: New revision detected! Scaling up simulador.flagger-demo
+Normal: Advance simulador.flagger-demo canary weight 20
+Normal: Pre-rollout check prueba-aceptacion passed
+Normal: Starting canary analysis for simulador.flagger-demo
+Warning: Halt simulador.flagger-demo advancement success rate 0.00% < 99%
+Warning: Rolling back simulador.flagger-demo failed checks threshold reached 3
+Warning: Canary failed! Scaling down simulador.flagger-demo

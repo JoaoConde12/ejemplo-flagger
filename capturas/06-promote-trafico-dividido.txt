@@ -1,0 +1,7 @@
+$ kubectl -n flagger-demo get canary simulador
+NAME        STATUS        WEIGHT   LASTTRANSITIONTIME
+simulador   Progressing   40       2026-12-04T06:31:53Z
+$ ./trafico.sh 100
+Enviando 100 peticiones a http://192.168.58.2:32704/version.json (Host: simulador.local)
+  v1          72 peticiones ( 72 %)
+  v2          28 peticiones ( 28 %)

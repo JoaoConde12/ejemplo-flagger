@@ -1,0 +1,15 @@
+$ kubectl -n ingress-nginx get pods
+NAME                                       READY   STATUS    RESTARTS   AGE
+flagger-5c67f9b6b9-d6bfz                   1/1     Running   0          25m
+flagger-prometheus-7f5b9f8d49-lddbj        1/1     Running   0          25m
+ingress-nginx-controller-bbcbc7767-cn6cv   1/1     Running   0          25m
+$ kubectl -n flagger-demo get pods
+NAME                                 READY   STATUS    RESTARTS   AGE
+flagger-loadtester-86889bccd-rb447   1/1     Running   0          2s
+simulador-86c8689d69-tcqp7           1/1     Running   0          2s
+simulador-86c8689d69-wxzrc           1/1     Running   0          2s
+$ helm list -A -o table | awk '{print $1, $2, $9, $10}' | column -t
+NAME                NAMESPACE                            
+flagger             ingress-nginx  flagger-1.45.0        1.45.0
+flagger-loadtester  flagger-demo   loadtester-0.39.0     0.39.0
+ingress-nginx       ingress-nginx  ingress-nginx-4.15.1  1.15.1

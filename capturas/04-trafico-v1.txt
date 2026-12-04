@@ -1,0 +1,3 @@
+$ ./trafico.sh 50
+Enviando 50 peticiones a http://192.168.58.2:32704/version.json (Host: simulador.local)
+  v1          50 peticiones (100 %)

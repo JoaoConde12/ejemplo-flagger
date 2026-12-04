@@ -1,0 +1,13 @@
+$ kubectl -n flagger-demo describe canary simulador | sed -n '/Events:/,$p' | grep flagger | awk '{t=$1; sub(/.*flagger +/,""); print t": "$0}' | tail -12
+Warning: simulador-primary.flagger-demo not ready: waiting for rollout to finish: observed deployment generation less than desired generation
+Normal: all the metrics providers are available!
+Normal: Initialization done! simulador.flagger-demo
+Normal: New revision detected! Scaling up simulador.flagger-demo
+Normal: Starting canary analysis for simulador.flagger-demo
+Normal: Pre-rollout check prueba-aceptacion passed
+Normal: Advance simulador.flagger-demo canary weight 20
+Warning: Halt advancement no values found for nginx metric request-success-rate probably simulador.flagger-demo is not receiving traffic: running query failed: no values found
+Normal: Advance simulador.flagger-demo canary weight 40
+Normal: Advance simulador.flagger-demo canary weight 60
+Normal: Copying simulador.flagger-demo template spec to simulador-primary.flagger-demo
+Normal: (combined from similar events): Promotion completed! Scaling down simulador.flagger-demo

@@ -72,33 +72,35 @@ kubectl -n flagger-demo get canary   # STATUS: Initialized
 
 ## Resultados obtenidos
 
-### Promoción de v2 (≈ 2 minutos)
+### Promoción de v2 (≈ 1 min 46 s)
 
 ```
-01:06:48  Progressing   0
-01:07:04  Progressing   20
-01:07:28  Progressing   40      <- tráfico medido: v1 61 % / v2 39 %
-01:07:46  Progressing   60
-01:08:02  Promoting     60
-01:08:18  Finalising    0
-01:08:34  Succeeded     0       <- simulador-primary ya corre v2
+01:31:13  Progressing   0
+01:31:29  Progressing   20
+01:32:01  Progressing   40      <- tráfico medido: v1 72 % / v2 28 %
+01:32:11  Progressing   60
+01:32:27  Promoting     60
+01:32:43  Finalising    0
+01:32:59  Succeeded     0       <- simulador-primary ya corre v2
 ```
+
+La cifra medida al 40 % queda por debajo del peso nominal porque NGINX decide al azar en cada petición y el cambio de peso tarda unos segundos en aplicarse.
 
 Eventos de Flagger: `New revision detected` → `Pre-rollout check prueba-aceptacion passed` → `Advance canary weight 20/40/60` → `Copying template spec to simulador-primary` → `Promotion completed!`
 
-### Rollback de v3 (≈ 1 minuto)
+### Rollback de v3 (≈ 1 min 14 s)
 
 ```
-01:09:05  Progressing   0
-01:09:21  Progressing   20      <- tráfico medido: v2 79 % / ERROR-500 21 %
-01:09:31  Progressing   20      <- "success rate 0.00% < 99%": no avanza
-01:10:03  Progressing   20
-01:10:19  Failed        0       <- rollback: todo el tráfico vuelve a v2
+01:33:26  Progressing   0
+01:33:42  Progressing   20      <- tráfico medido: v2 77 % / ERROR-500 23 %
+01:33:59  Progressing   20      <- "success rate 0.00% < 99%": no avanza
+01:34:23  Progressing   20
+01:34:40  Failed        0       <- rollback: todo el tráfico vuelve a v2
 ```
 
 Eventos: `Halt advancement success rate 0.00% < 99%` → `Rolling back: failed checks threshold reached 3` → `Canary failed! Scaling down`.
 
-Solo el **20 %** de las peticiones vio el error, y durante menos de un minuto. Nadie tuvo que ejecutar ningún comando para revertir.
+Solo una fracción de las peticiones (≈20 %) vio el error, y durante poco más de un minuto. Nadie tuvo que ejecutar ningún comando para revertir.
 
 ## Flagger frente a Argo Rollouts
 

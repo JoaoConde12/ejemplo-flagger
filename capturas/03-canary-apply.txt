@@ -1,0 +1,20 @@
+$ kubectl apply -f k8s/03-canary.yaml
+canary.flagger.app/simulador created
+$ sleep 40; kubectl -n flagger-demo get canary
+NAME        STATUS        WEIGHT   LASTTRANSITIONTIME
+simulador   Initialized   0        2026-12-04T06:30:38Z
+$ kubectl -n flagger-demo get deploy,svc,ingress
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/flagger-loadtester   1/1     1            1           43s
+deployment.apps/simulador            0/0     0            0           43s
+deployment.apps/simulador-primary    2/2     2            2           31s
+
+NAME                         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
+service/flagger-loadtester   ClusterIP   10.97.33.200     <none>        80/TCP    43s
+service/simulador            ClusterIP   10.100.190.120   <none>        80/TCP    16s
+service/simulador-canary     ClusterIP   10.105.123.204   <none>        80/TCP    31s
+service/simulador-primary    ClusterIP   10.96.184.64     <none>        80/TCP    31s
+
+NAME                                         CLASS   HOSTS             ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/simulador          nginx   simulador.local             80      43s
+ingress.networking.k8s.io/simulador-canary   nginx   simulador.local             80      16s

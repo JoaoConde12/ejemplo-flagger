@@ -1,0 +1,8 @@
+$ uniq -f1 capturas/rollback-linea-tiempo.log
+01:33:18  simulador   Succeeded   0     2026-12-04T06:32:53Z
+01:33:26  simulador   Progressing   0     2026-12-04T06:33:23Z
+01:33:42  simulador   Progressing   20    2026-12-04T06:33:38Z
+01:33:59  simulador   Progressing   20    2026-12-04T06:33:53Z
+01:34:15  simulador   Progressing   20    2026-12-04T06:34:08Z
+01:34:23  simulador   Progressing   20    2026-12-04T06:34:23Z
+01:34:40  simulador   Failed   0     2026-12-04T06:34:38Z

@@ -1,0 +1,11 @@
+$ kubectl -n flagger-demo get canary
+NAME        STATUS      WEIGHT   LASTTRANSITIONTIME
+simulador   Succeeded   0        2026-12-04T06:32:53Z
+$ kubectl -n flagger-demo get deploy -o custom-columns=DEPLOYMENT:.metadata.name,LISTOS:.status.readyReplicas,IMAGEN:.spec.template.spec.containers[0].image
+DEPLOYMENT           LISTOS   IMAGEN
+flagger-loadtester   1        ghcr.io/fluxcd/flagger-loadtester:0.39.0
+simulador            <none>   simulador-web:v2
+simulador-primary    2        simulador-web:v2
+$ ./trafico.sh 50
+Enviando 50 peticiones a http://192.168.58.2:32704/version.json (Host: simulador.local)
+  v2          50 peticiones (100 %)

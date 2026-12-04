@@ -1,0 +1,10 @@
+$ uniq -f1 capturas/promocion-linea-tiempo.log
+01:30:57  simulador   Initialized   0     2026-12-04T06:30:38Z
+01:31:13  simulador   Progressing   0     2026-12-04T06:31:08Z
+01:31:29  simulador   Progressing   20    2026-12-04T06:31:23Z
+01:31:45  simulador   Progressing   20    2026-12-04T06:31:38Z
+01:32:01  simulador   Progressing   40    2026-12-04T06:31:53Z
+01:32:11  simulador   Progressing   60    2026-12-04T06:32:08Z
+01:32:27  simulador   Promoting   60    2026-12-04T06:32:23Z
+01:32:43  simulador   Finalising   0     2026-12-04T06:32:38Z
+01:32:59  simulador   Succeeded   0     2026-12-04T06:32:53Z

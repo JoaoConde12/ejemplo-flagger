@@ -1,0 +1,23 @@
+$ kubectl -n ingress-nginx logs deploy/flagger --since=6m | grep -oE '"msg":"[^"]*"' | sed 's/"msg":"//; s/"$//' | uniq | tail -22
+all the metrics providers are available!
+Service simulador.flagger-demo created
+Scaling down Deployment simulador.flagger-demo
+Ingress simulador-canary.flagger-demo created
+Initialization done! simulador.flagger-demo
+New revision detected! Scaling up simulador.flagger-demo
+Starting canary analysis for simulador.flagger-demo
+Pre-rollout check prueba-aceptacion passed
+Advance simulador.flagger-demo canary weight 20
+Halt advancement no values found for nginx metric request-success-rate probably simulador.flagger-demo is not receiving traffic: running query failed: no values found
+Advance simulador.flagger-demo canary weight 40
+Advance simulador.flagger-demo canary weight 60
+Copying simulador.flagger-demo template spec to simulador-primary.flagger-demo
+Routing all traffic to primary
+Promotion completed! Scaling down simulador.flagger-demo
+New revision detected! Scaling up simulador.flagger-demo
+Starting canary analysis for simulador.flagger-demo
+Pre-rollout check prueba-aceptacion passed
+Advance simulador.flagger-demo canary weight 20
+Halt simulador.flagger-demo advancement success rate 0.00% < 99%
+Rolling back simulador.flagger-demo failed checks threshold reached 3
+Canary failed! Scaling down simulador.flagger-demo

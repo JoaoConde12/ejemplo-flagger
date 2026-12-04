@@ -1,0 +1,7 @@
+$ ./demo.sh promote
+deployment.apps/simulador image updated
+$ kubectl -n flagger-demo get deploy -o custom-columns=DEPLOYMENT:.metadata.name,LISTOS:.status.readyReplicas,IMAGEN:.spec.template.spec.containers[0].image
+DEPLOYMENT           LISTOS   IMAGEN
+flagger-loadtester   1        ghcr.io/fluxcd/flagger-loadtester:0.39.0
+simulador            <none>   simulador-web:v2
+simulador-primary    2        simulador-web:v1
