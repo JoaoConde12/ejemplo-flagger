@@ -1,0 +1,31 @@
+# Deployment "normal". Flagger lo toma como plantilla: crea simulador-primary (estable)
+# y usa este Deployment como canary cada vez que cambia la imagen.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: simulador
+  namespace: flagger-demo
+  labels:
+    app: simulador
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: simulador
+  template:
+    metadata:
+      labels:
+        app: simulador
+    spec:
+      containers:
+        - name: simulador
+          image: simulador-web:v1
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet: { path: /healthz, port: 80 }
+            periodSeconds: 3
+          resources:
+            requests: { cpu: 20m, memory: 16Mi }
+            limits:   { cpu: 200m, memory: 64Mi }

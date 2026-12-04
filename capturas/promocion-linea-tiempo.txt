@@ -1,0 +1,16 @@
+01:06:32  simulador   Initialized   0     2026-12-04T06:05:58Z
+01:06:40  simulador   Initialized   0     2026-12-04T06:05:58Z
+01:06:48  simulador   Progressing   0     2026-12-04T06:06:43Z
+01:06:56  simulador   Progressing   0     2026-12-04T06:06:43Z
+01:07:04  simulador   Progressing   20    2026-12-04T06:06:58Z
+01:07:12  simulador   Progressing   20    2026-12-04T06:06:58Z
+01:07:20  simulador   Progressing   20    2026-12-04T06:07:13Z
+01:07:28  simulador   Progressing   40    2026-12-04T06:07:28Z
+01:07:38  simulador   Progressing   40    2026-12-04T06:07:28Z
+01:07:46  simulador   Progressing   60    2026-12-04T06:07:43Z
+01:07:54  simulador   Progressing   60    2026-12-04T06:07:43Z
+01:08:02  simulador   Promoting   60    2026-12-04T06:07:58Z
+01:08:10  simulador   Promoting   60    2026-12-04T06:07:58Z
+01:08:18  simulador   Finalising   0     2026-12-04T06:08:13Z
+01:08:26  simulador   Finalising   0     2026-12-04T06:08:13Z
+01:08:34  simulador   Succeeded   0     2026-12-04T06:08:28Z

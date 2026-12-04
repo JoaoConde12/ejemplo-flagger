@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface Props {
+  icon: IconName;
+  title: string;
+  tag: string;
+  id?: string;
+}
+
+const { icon, title, tag, id } = Astro.props;
+const hasFoot = Astro.slots.has('foot');
+---
+
+<div class="card" id={id}>
+  <div class="card-head">
+    <div class="card-title"><Icon name={icon} size={17} />{title}</div>
+    <span class="tag">{tag}</span>
+  </div>
+  <slot />
+  {hasFoot && <div class="card-foot"><slot name="foot" /></div>}
+</div>

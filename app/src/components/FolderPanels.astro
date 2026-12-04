@@ -1,0 +1,38 @@
+---
+import Panel from './Panel.astro';
+---
+
+<div class="grid-2">
+  <Panel icon="scroll" title="Entrada" tag="/input">
+    <div class="body-pad stack">
+      <div>
+        <label class="f" for="file-name">Nombre del archivo</label>
+        <input class="field" id="file-name" spellcheck="false" autocomplete="off" />
+      </div>
+      <div>
+        <label class="f" for="file-body">Contenido editable</label>
+        <textarea class="field" id="file-body" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <Fragment slot="foot">
+      <span id="input-lines"></span>
+    </Fragment>
+  </Panel>
+
+  <Panel icon="amphora" title="Salida" tag="/output">
+    <div class="body-pad stack">
+      <div>
+        <label class="f">Archivo generado por la ruta</label>
+        <div class="files" id="output-files"></div>
+      </div>
+      <div>
+        <label class="f">Contenido resultante</label>
+        <pre class="view empty" id="output-view"></pre>
+      </div>
+    </div>
+    <Fragment slot="foot">
+      <span id="output-foot"></span>
+      <span id="output-lines"></span>
+    </Fragment>
+  </Panel>
+</div>

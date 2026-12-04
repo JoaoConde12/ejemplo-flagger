@@ -1,0 +1,38 @@
+---
+import { camelPaths } from '../data/camel-paths';
+
+const caravan = [
+  { x: 0, y: 0, scale: 0.62 },
+  { x: 88, y: 6, scale: 0.55 },
+  { x: 168, y: 0, scale: 0.62 },
+];
+---
+
+<div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 640 300" preserveAspectRatio="xMaxYMid meet">
+    <defs>
+      <radialGradient id="sun-glow">
+        <stop offset="0" stop-color="#fff6cf"></stop>
+        <stop offset=".55" stop-color="#ffe28c"></stop>
+        <stop offset="1" stop-color="#ffe28c" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <circle class="sun" cx="470" cy="70" r="70" fill="url(#sun-glow)"></circle>
+    <circle cx="470" cy="70" r="32" fill="#fff3c4"></circle>
+    <path d="M300 210L380 90L460 210Z" fill="#d9a548"></path>
+    <path d="M380 90L460 210H380Z" fill="#b9822c"></path>
+    <path d="M390 210L470 120L550 210Z" fill="#e0b25a"></path>
+    <path d="M470 120L550 210H470Z" fill="#c28c34"></path>
+    <path d="M530 210L580 150L630 210Z" fill="#d9a548"></path>
+    <path d="M580 150L630 210H580Z" fill="#b9822c"></path>
+    <path d="M0 250C110 215 210 225 320 245C430 262 520 225 640 235V300H0Z" fill="#d9954a"></path>
+    <path d="M0 275C130 250 250 262 380 272C490 280 570 262 640 266V300H0Z" fill="#c4812f"></path>
+    <g transform="translate(0 196)">
+      <g class="caravan">
+        {caravan.map((c) => (
+          <g transform={`translate(${c.x} ${c.y}) scale(${c.scale})`} set:html={camelPaths} />
+        ))}
+      </g>
+    </g>
+  </svg>
+</div>

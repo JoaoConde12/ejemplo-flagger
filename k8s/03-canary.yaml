@@ -1,0 +1,46 @@
+apiVersion: flagger.app/v1beta1
+kind: Canary
+metadata:
+  name: simulador
+  namespace: flagger-demo
+spec:
+  provider: nginx
+  targetRef:                 # Deployment que Flagger vigila
+    apiVersion: apps/v1
+    kind: Deployment
+    name: simulador
+  ingressRef:                # Ingress por donde entra el tráfico
+    apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    name: simulador
+  progressDeadlineSeconds: 60
+  service:
+    port: 80
+    targetPort: 80
+  analysis:
+    interval: 15s            # cada cuánto evalúa las métricas
+    threshold: 3             # chequeos fallidos permitidos antes del rollback
+    maxWeight: 60            # % máximo de tráfico al canary antes de promover
+    stepWeight: 20           # incremento por paso: 20 -> 40 -> 60
+    metrics:
+      - name: request-success-rate   # % de respuestas que NO son 5xx (Prometheus + NGINX)
+        thresholdRange:
+          min: 99
+        interval: 1m
+      - name: request-duration       # latencia p99 en milisegundos
+        thresholdRange:
+          max: 500
+        interval: 1m
+    webhooks:
+      - name: prueba-aceptacion      # smoke test antes de enviar tráfico real
+        type: pre-rollout
+        url: http://flagger-loadtester.flagger-demo/
+        timeout: 30s
+        metadata:
+          type: bash
+          cmd: "curl -sf http://simulador-canary.flagger-demo/healthz"
+      - name: generador-carga        # genera tráfico durante el análisis (sin tráfico no hay métricas)
+        url: http://flagger-loadtester.flagger-demo/
+        timeout: 5s
+        metadata:
+          cmd: "hey -z 1m -q 10 -c 2 -host simulador.local http://ingress-nginx-controller.ingress-nginx/"

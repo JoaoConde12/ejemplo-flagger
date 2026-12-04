@@ -1,0 +1,22 @@
+.hero { position: relative; padding: 34px 0 44px; min-height: 340px; }
+.hero-copy { position: relative; z-index: 2; max-width: 640px; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--lapis);
+  padding: 6px 14px; border: 1.5px solid var(--gold); border-radius: 4px; background: rgba(243, 210, 122, 0.4);
+}
+.hero h1 {
+  font-family: var(--display); font-size: clamp(32px, 4.8vw, 56px); line-height: 1.08; letter-spacing: 0.01em;
+  margin: 18px 0 16px; font-weight: 800; color: var(--lapis-deep);
+}
+.accent { color: var(--carn); white-space: nowrap; }
+.hero p { color: var(--muted); font-size: 17px; max-width: 58ch; }
+.hero p b { color: var(--ink); font-weight: 700; }
+.hero code { font-family: var(--mono); color: var(--lapis); font-weight: 600; }
+.hero-art { position: absolute; right: -10px; top: 6px; width: min(640px, 58%); z-index: 1; pointer-events: none; }
+.hero-art { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 92%, transparent 100%); }
+.hero-art svg { width: 100%; height: auto; display: block; }
+.caravan { animation: trek 46s linear infinite; }
+@keyframes trek { from { transform: translateX(-120px); } to { transform: translateX(560px); } }
+.sun { animation: glow 6s ease-in-out infinite alternate; transform-origin: 470px 70px; }
+@keyframes glow { to { transform: scale(1.06); opacity: 0.88; } }

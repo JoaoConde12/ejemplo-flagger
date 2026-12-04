@@ -1,0 +1,13 @@
+---
+import { STAGES } from '../lib/stages';
+---
+
+<div class="stages">
+  {STAGES.map((stage, i) => (
+    <button class="stage" data-stage={stage.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+      <span class="n">{stage.num}</span>
+      <strong>{stage.title}</strong>
+      <span class="h">{stage.hint}</span>
+    </button>
+  ))}
+</div>

@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(70% 40% at 80% 0%, rgba(243, 210, 122, 0.55), transparent 70%),
+    radial-gradient(60% 40% at 0% 30%, rgba(178, 58, 30, 0.07), transparent 70%),
+    var(--bg);
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 84, 20, 0.05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(120, 84, 20, 0.035) 0 1px, transparent 1px 11px);
+}
+.band { height: 14px; background: var(--meander) repeat-x center; opacity: 0.9; }
+.wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+[hidden] { display: none !important; }

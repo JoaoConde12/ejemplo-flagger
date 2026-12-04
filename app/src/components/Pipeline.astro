@@ -1,0 +1,23 @@
+---
+import CamelSprite from './CamelSprite.astro';
+import Node from './Node.astro';
+---
+
+<div class="pipeline" id="pipeline" data-stage="1">
+  <div class="token" id="token">
+    <span class="crate" id="token-label"></span>
+    <CamelSprite />
+  </div>
+
+  <Node id="node-input" class="c-in" icon="scroll" title="Sistema de ventas" sub="exporta /input/ventas.csv" subId="input-sub" />
+  <div class="link l1" id="link-input"></div>
+
+  <Node id="node-camel" class="camel c-camel" icon="pylon" title="Apache Camel" sub="file:input (*.csv) → proceso → file:output">
+    <div class="procs" id="procs"></div>
+  </Node>
+  <div class="link l2" id="link-camel"></div>
+
+  <Node id="node-output" class="c-out" icon="amphora" title="Carpeta output" sub="vacía" subId="output-sub" />
+  <Node id="node-logs" class="mini accent branch b-logs" icon="tablet" title="logs/" sub="procesamiento.log" mini />
+  <Node id="node-archived" class="mini accent branch b-arch" icon="chest" title="archived/" sub="sin archivos" subId="archive-sub" mini />
+</div>

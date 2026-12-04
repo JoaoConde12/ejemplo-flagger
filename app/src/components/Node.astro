@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../data/icons';
+
+interface Props {
+  id?: string;
+  icon: IconName;
+  title: string;
+  sub: string;
+  subId?: string;
+  class?: string;
+  mini?: boolean;
+}
+
+const { id, icon, title, sub, subId, class: className, mini = false } = Astro.props;
+---
+
+<div class:list={['node', className]} id={id}>
+  <div class="ic"><Icon name={icon} size={mini ? 18 : 20} /></div>
+  {mini ? (
+    <div><strong>{title}</strong><small id={subId}>{sub}</small></div>
+  ) : (
+    <>
+      <strong>{title}</strong>
+      <small id={subId}>{sub}</small>
+      <slot />
+    </>
+  )}
+</div>

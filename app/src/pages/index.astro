@@ -1,0 +1,29 @@
+---
+import ActionBar from '../components/ActionBar.astro';
+import ArchivePanel from '../components/ArchivePanel.astro';
+import FolderPanels from '../components/FolderPanels.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import LogPanel from '../components/LogPanel.astro';
+import Simulator from '../components/Simulator.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Camel Lab · File Transfer"
+  description="Simulador interactivo del taller de integración por transferencia de archivos con Apache Camel (caso TiendaSol)."
+>
+  <Header />
+  <Hero />
+  <main>
+    <Simulator />
+    <FolderPanels />
+    <LogPanel />
+    <ArchivePanel />
+    <ActionBar />
+  </main>
+</Layout>
+
+<script>
+  import '../scripts/main';
+</script>

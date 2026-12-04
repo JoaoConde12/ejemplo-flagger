@@ -1,0 +1,18 @@
+---
+import Pipeline from './Pipeline.astro';
+import StageSelector from './StageSelector.astro';
+---
+
+<div class="card sim">
+  <div class="sim-top">
+    <div>
+      <h2>Simulador de la ruta</h2>
+      <p>Selecciona la etapa del taller, modifica el archivo y envía la caravana.</p>
+    </div>
+    <div class="status" id="status" data-s="idle"><i></i><span>Preparado</span></div>
+  </div>
+
+  <StageSelector />
+  <Pipeline />
+
+</div>

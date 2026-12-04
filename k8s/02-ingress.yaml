@@ -1,0 +1,21 @@
+# Entrada de los usuarios. Flagger crea un Ingress "canary" de NGINX y mueve el peso del tráfico.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: simulador
+  namespace: flagger-demo
+  labels:
+    app: simulador
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: simulador.local
+      http:
+        paths:
+          - pathType: Prefix
+            path: /
+            backend:
+              service:
+                name: simulador
+                port:
+                  number: 80

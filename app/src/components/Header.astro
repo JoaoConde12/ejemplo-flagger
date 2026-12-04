@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+
+const version = import.meta.env.PUBLIC_APP_VERSION ?? 'dev';
+const color = import.meta.env.PUBLIC_APP_COLOR ?? '#555';
+---
+
+<header class="nav">
+  <div class="brand">
+    <div class="brand-mark"><Icon name="ankh" size={22} /></div>
+    <div>
+      Taller 1<small>Grupo 2: Joao Conde, Josué Riera, Víctor Suquilanda, José Vásconez</small>
+    </div>
+  </div>
+  <span class="version-badge" id="app-version" style={`margin-left:auto;padding:6px 14px;border-radius:999px;font:600 14px/1 system-ui,sans-serif;color:#fff;background:${color}`}>
+    Versión {version}
+  </span>
+</header>
